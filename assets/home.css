@@ -671,7 +671,7 @@ footer {
 /* ── FAB ── */
 #fab-menu {
   position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
-  display: flex; flex-direction: column; align-items: stretch; width:56px; gap: .75rem;
+  display: flex; flex-direction: column; align-items: stretch; width:64px; gap: .75rem;
 }
 #fab-options {
   position:absolute;bottom:calc(100% + .75rem);right:0;width:max-content;max-width:calc(100vw - 2rem);
@@ -693,14 +693,36 @@ footer {
 .fab-dot.red { background: #E04040; animation: pulse-dot 1.5s infinite; }
 @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.4} }
 .fab-trigger {
-  width: 56px; height: 56px; background: var(--copper3);
-  border: none; border-radius: 50%; cursor: pointer; color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(0,48,135,.34);
-  transition: background .2s, transform .2s;
+  width: 100%; aspect-ratio: 1; padding: 0;
+  border: none; border-radius: 50%; background: transparent; cursor: pointer;
+  transition: transform .2s;
 }
-.fab-trigger:hover { background: var(--copper2); transform: scale(1.05); }
-.fab-trigger svg { width: 24px; height: 24px; }
+/* Five square frames: greeting, three wave poses, then the open-menu smile. */
+.fab-trigger img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%;
+  filter: drop-shadow(0 3px 5px rgba(0, 30, 76, .32));
+}
+.fab-trigger[aria-expanded="true"] img { object-position: 100% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .fab-trigger:active { transform: scale(.95); }
+  .fab-trigger[aria-expanded="false"]:focus-visible img { animation: pipo-wave .85s step-end; }
+  .fab-trigger[aria-expanded="true"] img { animation: pipo-greet .42s step-end; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fab-trigger:hover { transform: scale(1.05); }
+  .fab-trigger[aria-expanded="false"]:hover img { animation: pipo-wave .85s step-end; }
+}
+@keyframes pipo-wave {
+  0% { object-position: 25% 50%; }
+  16%, 48%, 80% { object-position: 50% 50%; }
+  32%, 64% { object-position: 75% 50%; }
+  100% { object-position: 0% 50%; }
+}
+@keyframes pipo-greet {
+  0% { object-position: 50% 50%; }
+  32% { object-position: 75% 50%; }
+  62%, 100% { object-position: 100% 50%; }
+}
 
 /* ── PDF Modal ── */
 #pdf-modal {
@@ -871,7 +893,7 @@ section[id] { scroll-margin-top: 6rem; }
   .calc-row { gap: .75rem; } .calc-input { width: 5.5rem; flex-shrink: 0; }
   .spec-row { gap: 1rem; } .spec-val { text-align: end; overflow-wrap: anywhere; }
   .contact-form-wrap input, .contact-form-wrap select, .contact-form-wrap textarea { font-size:16px; }
-  #fab-menu { bottom:1rem; right:1rem; }
+  #fab-menu { width:56px; bottom:1rem; right:max(.375rem, env(safe-area-inset-right)); }
 }
 @media(prefers-reduced-motion:reduce){
   html { scroll-behavior:auto; } *,*::before,*::after { animation:none !important; transition:none !important; }

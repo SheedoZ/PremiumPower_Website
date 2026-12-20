@@ -708,7 +708,7 @@ footer {
 /* ── FAB ── */
 #fab-menu {
   position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
-  display: flex; flex-direction: column; align-items: stretch; width:56px; gap: .75rem;
+  display: flex; flex-direction: column; align-items: stretch; width:64px; gap: .75rem;
 }
 #fab-options {
   position:absolute;bottom:calc(100% + .75rem);right:0;width:max-content;max-width:calc(100vw - 2rem);
@@ -730,14 +730,36 @@ footer {
 .fab-dot.red { background: #E04040; animation: pulse-dot 1.5s infinite; }
 @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.4} }
 .fab-trigger {
-  width: 56px; height: 56px; background: var(--copper3);
-  border: none; border-radius: 50%; cursor: pointer; color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(0,48,135,.34);
-  transition: background .2s, transform .2s;
+  width: 100%; aspect-ratio: 1; padding: 0;
+  border: none; border-radius: 50%; background: transparent; cursor: pointer;
+  transition: transform .2s;
 }
-.fab-trigger:hover { background: var(--copper2); transform: scale(1.05); }
-.fab-trigger svg { width: 24px; height: 24px; }
+/* Five square frames: greeting, three wave poses, then the open-menu smile. */
+.fab-trigger img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%;
+  filter: drop-shadow(0 3px 5px rgba(0, 30, 76, .32));
+}
+.fab-trigger[aria-expanded="true"] img { object-position: 100% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .fab-trigger:active { transform: scale(.95); }
+  .fab-trigger[aria-expanded="false"]:focus-visible img { animation: pipo-wave .85s step-end; }
+  .fab-trigger[aria-expanded="true"] img { animation: pipo-greet .42s step-end; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fab-trigger:hover { transform: scale(1.05); }
+  .fab-trigger[aria-expanded="false"]:hover img { animation: pipo-wave .85s step-end; }
+}
+@keyframes pipo-wave {
+  0% { object-position: 25% 50%; }
+  16%, 48%, 80% { object-position: 50% 50%; }
+  32%, 64% { object-position: 75% 50%; }
+  100% { object-position: 0% 50%; }
+}
+@keyframes pipo-greet {
+  0% { object-position: 50% 50%; }
+  32% { object-position: 75% 50%; }
+  62%, 100% { object-position: 100% 50%; }
+}
 
 /* ── PDF Modal ── */
 #pdf-modal {
@@ -908,7 +930,7 @@ section[id] { scroll-margin-top: 6rem; }
   .calc-row { gap: .75rem; } .calc-input { width: 5.5rem; flex-shrink: 0; }
   .spec-row { gap: 1rem; } .spec-val { text-align: end; overflow-wrap: anywhere; }
   .contact-form-wrap input, .contact-form-wrap select, .contact-form-wrap textarea { font-size:16px; }
-  #fab-menu { bottom:1rem; right:1rem; }
+  #fab-menu { width:56px; bottom:1rem; right:max(.375rem, env(safe-area-inset-right)); }
 }
 @media(prefers-reduced-motion:reduce){
   html { scroll-behavior:auto; } *,*::before,*::after { animation:none !important; transition:none !important; }
@@ -1101,7 +1123,9 @@ html[lang="ar"] .marquee-track[data-motion]{animation-name:marquee-rtl!important
 
 <!-- FAB -->
 <div id="fab-menu">
-  <button class="fab-trigger" onclick="app.toggleFab()" aria-label="Contact options" data-i18n-aria-label="contactOptionsLabel" aria-expanded="false" aria-controls="fab-options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></button>
+  <button class="fab-trigger" onclick="app.toggleFab()" aria-label="Contact options" data-i18n-aria-label="contactOptionsLabel" aria-expanded="false" aria-controls="fab-options">
+    <img src="/images/pipo-contact.webp" width="64" height="64" alt="" draggable="false">
+  </button>
   <div id="fab-options">
     <a href="https://wa.me/201229688688" target="_blank" rel="noopener noreferrer" class="fab-option">
       <span class="fab-dot green"></span>
