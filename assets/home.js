@@ -10,7 +10,7 @@ const T = {
 en:{
   pageTitle:"Diesel Generators in Egypt | Premium Power",
   perkinsLogoAlt:"Perkins Engine Logo",volvoLogoAlt:"Volvo Penta Logo",doosanLogoAlt:"Doosan Logo",proj1Alt:"Medical Center Backup Power - New Cairo",proj2Alt:"Construction Site Power - New Capital",proj3Alt:"Bank HQ Data Center - Maadi",galleryAlt1:"Blue enclosed diesel generator with side ventilation louvres",galleryAlt2:"Electric generator in a blue canopy with a front control panel",galleryAlt3:"Large blue canopy diesel generator with a digital controller",galleryAlt4:"Canopy generator in blue on a black steel base frame",galleryAlt5:"Open-type diesel generator with radiator and control panel",galleryAlt6:"Compact open-type electric generator on a steel skid",galleryAlt7:"Open-type diesel generator showing the alternator and control panel",galleryAlt8:"Large open-type diesel generator with a blue engine",
-  footerRights:'© <span data-current-year>2026</span> Premium Power LLC — All rights reserved',footerAddress:"40 El Hegaz St., Heliopolis, Cairo, Egypt",
+  footerRights:'© <span data-current-year>2026</span> Premium Power LLC — <span lang="ar">حلول الطاقة المتميزة</span> — All rights reserved',footerAddress:"40 El Hegaz St., Heliopolis, Cairo, Egypt",
   warehouseCity:"Obour City",
   regionName8:"Nationwide",
   regionName7:"North Coast",
@@ -208,7 +208,7 @@ en:{
 ar:{
   pageTitle:"مولدات كهرباء ديزل في مصر | بريميوم باور",
   perkinsLogoAlt:"شعار محركات بيركنز",volvoLogoAlt:"شعار فولفو بنتا",doosanLogoAlt:"شعار دوسان",proj1Alt:"دعم كهرباء احتياطي لمركز طبي - القاهرة الجديدة",proj2Alt:"تشغيل موقع إنشاءات - العاصمة الإدارية",proj3Alt:"مركز بيانات مقر بنك - المعادي",galleryAlt1:"مولد ديزل بكابينة زرقاء وفتحات تهوية جانبية",galleryAlt2:"مولد كهرباء بكابينة زرقاء ولوحة تحكم أمامية",galleryAlt3:"مولد ديزل كبير بكابينة زرقاء ووحدة تحكم رقمية",galleryAlt4:"مولد بكابينة زرقاء على قاعدة معدنية سوداء",galleryAlt5:"مولد ديزل مفتوح مع المبرد ولوحة التحكم",galleryAlt6:"مولد كهرباء مفتوح صغير على قاعدة معدنية",galleryAlt7:"مولد ديزل مفتوح يظهر فيه الألترنيتور ولوحة التحكم",galleryAlt8:"مولد ديزل مفتوح كبير بمحرك أزرق",
-  footerRights:'© <span data-current-year>2026</span> <bdi>Premium Power LLC</bdi> — جميع الحقوق محفوظة',footerAddress:"٤٠ شارع الحجاز، مصر الجديدة، القاهرة، مصر",
+  footerRights:'© <span data-current-year>2026</span> حلول الطاقة المتميزة — <bdi>Premium Power LLC</bdi> — جميع الحقوق محفوظة',footerAddress:"٤٠ شارع الحجاز، مصر الجديدة، القاهرة، مصر",
   warehouseCity:"العبور",
   regionName8:"جميع أنحاء مصر",
   regionName7:"الساحل الشمالي",
